@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: black;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  background-color: gainsboro;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.modal {
+  width: 300px;
+  border: 1px solid black;
+  transform: translateY(-300%);
+  transition: all 0.3s ease;
+  z-index: 0;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.modal li {
+  margin-bottom: 10px;
+  border-bottom: 1px solid black;
+}
+
+.modal li:last-child {
+  margin-bottom: 0px;
+  border-bottom: 0px;
+}
+
+.modal.active {
+  transform: translateY(10px);
+}
+
+nav {
+  background-color: rgb(173, 172, 172);
+  position: sticky;
+  z-index: 9;
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0px;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo .bars {
+  display: none;
+}
+
+.logo h1 {
+  font-size: 40px;
+  font-weight: 600;
+  color: black;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  list-style: none;
+}
+
+.links li {
+  color: black;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.links1 {
+  display: flex;
+}
+
+.links2 {
+  display: none;
+}
+
+.select-language {
+  border: 1px solid black;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.solid {
+  width: 100%;
+  height: 100%;
+  color: black;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.language-options {
+  z-index: 999;
+  position: fixed;
+  background-color: rgb(181, 178, 178);
+  padding: 10px 20px;
+  border-radius: 10px;
+  top: 70px;
+  right: -50%;
+  transform: scale(0) ;
+  transition: all 0.3s ease;
+  border: 1px solid black;
+}
+
+.language-options.active {
+  transform: scale(1) translateX(830%);
+  right: 50%;
+}
+
+.language-options p {
+  font-size: 20px;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.language-options p:last-child {
+  margin-bottom: 0px;
+}
+
+@media (max-width: 780px) {
+  .container {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .links2 {
+    display: block;
+  }
+  .links1 {
+    display: none;
+  }
+  .logo .bars {
+    display: block;
+    font-size: 25px;
+    cursor: pointer;
+  }
+  .language-options.active {
+  transform: scale(1) translateX(280%);
+}
+}
